@@ -37,6 +37,10 @@ const props = defineProps<{
                 <span v-if="props.result === true" class="text-green-500">Success</span>
                 <span v-else-if="props.result === false" class="text-red-500">Cannot Set Block Phone</span>
             </template>
+            <template v-if="props.taskName === 'set_unblockphone'">
+                <span v-if="props.result === true" class="text-green-500">Success</span>
+                <span v-else-if="props.result === false" class="text-red-500">Cannot Set Block Phone Off</span>
+            </template> 
             <template v-if="props.taskName === 'set_health'">
                 <span v-if="props.result === true" class="text-green-500">Success</span>
                 <span v-else-if="props.result === false" class="text-red-500">Cannot Set Health</span>

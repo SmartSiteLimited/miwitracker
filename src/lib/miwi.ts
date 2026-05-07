@@ -28,7 +28,7 @@ export class MiwiBackend {
             resultMap.set(imei, null)
         })
 
-        const requests = imeis.map(imei => 
+        const requests = imeis.map(imei =>
             MiwiBackend.request<boolean>("/devices/task/locate/" + imei, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -57,9 +57,9 @@ export class MiwiBackend {
                 headers: { "Content-Type": "application/json" },
             }).then((success) => {
                 resultMap.set(imei, success)
-                }).catch((error) => {
-                    console.log(`Failed to set fall alert for ${imei}:`, error)
-                })
+            }).catch((error) => {
+                console.log(`Failed to set fall alert for ${imei}:`, error)
+            })
         )
 
         await Promise.all(requests)
@@ -74,7 +74,7 @@ export class MiwiBackend {
             resultMap.set(imei, null)
         })
         const requests = imeis.map(imei =>
-            MiwiBackend.request<boolean>("/devices/task/offfallalert/" + imei , {
+            MiwiBackend.request<boolean>("/devices/task/offfallalert/" + imei, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
             }).then((success) => {
@@ -133,44 +133,20 @@ export class MiwiBackend {
         return resultMap
     }
 
-    public static async setHealth(imeis: string[]): Promise<Map<string, boolean | null>> {
+    public static async setUnblockPhone(imeis: string[]): Promise<Map<string, boolean | null>> {
         const resultMap = new Map<string, boolean | null>()
         imeis.forEach(imei => {
             resultMap.set(imei, null)
         })
 
-        const requests = imeis.map(imei =>
-            MiwiBackend.request<boolean>("/devices/task/sethealth/" + imei, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-            }).then((result) => {
-                result ? resultMap.set(imei, true) : resultMap.set(imei, false)
-
-            }).catch((error) => {
-                // Keep null value for failed requests
-                console.error(`Failed to set health for ${imei}:`, error)
-            })
-        )
-
-        await Promise.all(requests)
-        return resultMap
-    }
-
-    public static async setSOS(imeis: string[]): Promise<Map<string, boolean | null>> {
-        const resultMap = new Map<string, boolean | null>()
-        imeis.forEach(imei => {
-            resultMap.set(imei, null)
-        })
-
-        const requests = imeis.map(imei =>
-            MiwiBackend.request<boolean>("/devices/task/setsos/" + imei, {
+            const requests = imeis.map(imei =>
+            MiwiBackend.request<boolean>("/devices/task/setunblockphone/" + imei, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
             }).then((success) => {
                 success ? resultMap.set(imei, true) : resultMap.set(imei, false)
-            }).catch((error) => {
-                // Keep null value for failed requests
-                console.error(`Failed to set SOS for ${imei}:`, error)
+            }).catch((error) => {                    // Keep null value for failed requests
+                console.error(`Failed to set unblock phone for ${imei}:`, error)
             })
         )
 
@@ -178,77 +154,122 @@ export class MiwiBackend {
         return resultMap
     }
 
-    public static async setCallCenter(imeis: string[]): Promise<Map<string, boolean | null>> {
-        const resultMap = new Map<string, boolean | null>()
+    public static async setHealth(imeis: string[]): Promise < Map < string, boolean | null >> {
+                const resultMap = new Map<string, boolean | null>()
         imeis.forEach(imei => {
-            resultMap.set(imei, null)
-        })
+                    resultMap.set(imei, null)
+                })
 
         const requests = imeis.map(imei =>
-            MiwiBackend.request<boolean>("/devices/task/setcallcenter/" + imei, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-            }).then((success) => {
-                success ? resultMap.set(imei, true) : resultMap.set(imei, false)
-            }).catch((error) => {
-                // Keep null value for failed requests
-                console.error(`Failed to set Call Center for ${imei}:`, error)
-            })
-        )
+                    MiwiBackend.request<boolean>("/devices/task/sethealth/" + imei, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                    }).then((result) => {
+                        result ? resultMap.set(imei, true) : resultMap.set(imei, false)
+
+                    }).catch((error) => {
+                        // Keep null value for failed requests
+                        console.error(`Failed to set health for ${imei}:`, error)
+                    })
+                )
 
         await Promise.all(requests)
         return resultMap
-    }
+            }
 
-    public static async Reboot(imeis: string[]): Promise<Map<string, boolean | null>> {
-        const resultMap = new Map<string, boolean | null>()
+    public static async setSOS(imeis: string[]): Promise < Map < string, boolean | null >> {
+                const resultMap = new Map<string, boolean | null>()
         imeis.forEach(imei => {
-            resultMap.set(imei, null)
-        })
+                    resultMap.set(imei, null)
+                })
 
         const requests = imeis.map(imei =>
-            MiwiBackend.request<boolean>("/devices/task/reboot/" + imei, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-            }).then((success) => {
-                success ? resultMap.set(imei, true) : resultMap.set(imei, false)
-            }).catch((error) => {
-                // Keep null value for failed requests
-                console.error(`Failed to reboot device ${imei}:`, error)
-            })
-        )
+                    MiwiBackend.request<boolean>("/devices/task/setsos/" + imei, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                    }).then((success) => {
+                        success ? resultMap.set(imei, true) : resultMap.set(imei, false)
+                    }).catch((error) => {
+                        // Keep null value for failed requests
+                        console.error(`Failed to set SOS for ${imei}:`, error)
+                    })
+                )
 
         await Promise.all(requests)
         return resultMap
-    }
+            }
 
-    public static async PowerOff(imeis: string[]): Promise<Map<string, boolean | null>> {
-        const resultMap = new Map<string, boolean | null>()
+    public static async setCallCenter(imeis: string[]): Promise < Map < string, boolean | null >> {
+                const resultMap = new Map<string, boolean | null>()
         imeis.forEach(imei => {
-            resultMap.set(imei, null)
-        })
+                    resultMap.set(imei, null)
+                })
 
         const requests = imeis.map(imei =>
-            MiwiBackend.request<boolean>("/devices/task/poweroff/" + imei, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-            }).then((success) => {
-                success ? resultMap.set(imei, true) : resultMap.set(imei, false)
-            }).catch((error) => {
-                // Keep null value for failed requests
-                console.error(`Failed to power off device ${imei}:`, error)
-            })
-        )
+                    MiwiBackend.request<boolean>("/devices/task/setcallcenter/" + imei, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                    }).then((success) => {
+                        success ? resultMap.set(imei, true) : resultMap.set(imei, false)
+                    }).catch((error) => {
+                        // Keep null value for failed requests
+                        console.error(`Failed to set Call Center for ${imei}:`, error)
+                    })
+                )
 
         await Promise.all(requests)
         return resultMap
-    }
+            }
 
-    public static async request<T>(uri: string, options?: RequestInit) {
-        let url = API_ENDPOINT + uri
+    public static async Reboot(imeis: string[]): Promise < Map < string, boolean | null >> {
+                const resultMap = new Map<string, boolean | null>()
+        imeis.forEach(imei => {
+                    resultMap.set(imei, null)
+                })
+
+        const requests = imeis.map(imei =>
+                    MiwiBackend.request<boolean>("/devices/task/reboot/" + imei, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                    }).then((success) => {
+                        success ? resultMap.set(imei, true) : resultMap.set(imei, false)
+                    }).catch((error) => {
+                        // Keep null value for failed requests
+                        console.error(`Failed to reboot device ${imei}:`, error)
+                    })
+                )
+
+        await Promise.all(requests)
+        return resultMap
+            }
+
+    public static async PowerOff(imeis: string[]): Promise < Map < string, boolean | null >> {
+                const resultMap = new Map<string, boolean | null>()
+        imeis.forEach(imei => {
+                    resultMap.set(imei, null)
+                })
+
+        const requests = imeis.map(imei =>
+                    MiwiBackend.request<boolean>("/devices/task/poweroff/" + imei, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                    }).then((success) => {
+                        success ? resultMap.set(imei, true) : resultMap.set(imei, false)
+                    }).catch((error) => {
+                        // Keep null value for failed requests
+                        console.error(`Failed to power off device ${imei}:`, error)
+                    })
+                )
+
+        await Promise.all(requests)
+        return resultMap
+            }
+
+    public static async request<T>(uri: string, options ?: RequestInit) {
+                let url = API_ENDPOINT + uri
         const response = await fetch(url, options)
         const res: IRequestResponse<T> = await response.json()
-        if (res.success) {
+        if(res.success) {
             return res.data
         } else {
             throw new Error(res.message || "Unknown error")

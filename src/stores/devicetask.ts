@@ -66,6 +66,9 @@ export const useDeviceTaskStore = (id: string) =>
                     if (taskName ==='set_blockphone') {
                         taskFns = await this.chunkTasks(MiwiBackend.setBlockPhone , imeis , batchSize)
                     }
+                    if (taskName ==='set_unblockphone') {   
+                        taskFns = await this.chunkTasks(MiwiBackend.setUnblockPhone , imeis , batchSize)
+                    }
                     if (taskName ==='set_sos') {
                         taskFns = await this.chunkTasks(MiwiBackend.setSOS , imeis , batchSize)
                     }

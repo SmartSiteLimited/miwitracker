@@ -72,6 +72,11 @@ const commandGroups = {
       "icon": "PhoneOff"
     },
     {
+      "value" : "set_unblockphone",
+      "text": "Block Phone Off",
+      "icon": "PhoneCall"
+    },
+    {
       "value": "set_health",
       "text": "Set Health",
       "icon": "HeartPulse"
